@@ -1,0 +1,301 @@
+@use "./variables" as vars;
+
+:root {
+  --system-font-family: 
+    -apple-system, 
+    BlinkMacSystemFont,
+    "Inter", 
+    "Helvetica Neue",
+    "Helvetica",
+    "Arial",
+    sans-serif;
+
+  /* Monospace font stack for code/terminal */
+  --monospace-font-family:
+    "SF Mono",
+    "Menlo",
+    "Monaco",
+    "Consolas",
+    "Liberation Mono",
+    "Courier New",
+    monospace;
+}
+
+html {
+  font-size: 16px;
+}
+
+html,
+body,
+#root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: var(--stable-vh, 100vh);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--system-font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background: #0b0f1a;
+  color: vars.$color-text-primary;
+
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input, textarea, select, [contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+  touch-action: manipulation;
+}
+
+img,
+svg {
+  image-rendering: auto;
+  shape-rendering: geometricPrecision;
+}
+
+* {
+  font-family: var(--system-font-family);
+}
+code, pre, [class*="terminal"], [class*="code"], [class*="Terminal"] {
+  font-family: var(--monospace-font-family);
+}
+
+.system-font {
+  font-family: var(--system-font-family) !important;
+}
+.monospace-font {
+  font-family: var(--monospace-font-family) !important;
+}
+
+/* Title bars & drag handles prevent accidental viewport scroll on touch */
+.app-window__title-bar,
+.title-bar,
+.notes-titlebar,
+.terminal-window-header,
+.finder-toolbar,
+.finder-traffic-lights,
+.sf__toolbar-top,
+.music-header,
+.calendar-titlebar,
+.sidebar-drag-handle,
+.calculator__header,
+.resize-handle {
+  touch-action: none;
+}
+
+/* Prevent iOS/Android browser auto-zoom on input focus (>= 16px required on mobile) */
+@media (pointer: coarse), (any-pointer: coarse), (max-width: 900px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select,
+  [contenteditable="true"] {
+    font-size: var(--mobile-safe-input-px, 16px) !important;
+    line-height: 1.35;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+
+  .is-scaled-mobile-frame .mac-spotlight-backdrop {
+    padding-top: 2.75rem;
+  }
+}
+
+/* Expand touch hit targets on macOS window traffic lights without changing visual dots */
+@media (pointer: coarse), (max-width: 1024px) {
+  .traffic-light,
+  .notes-traffic-light,
+  .finder-traffic-light,
+  .sf__tl,
+  .music-tl,
+  .terminal-btn,
+  .calendar-traffic-light {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -0.5rem;
+    }
+  }
+
+  .menuBar__item-click-overlay {
+    touch-action: manipulation;
+  }
+}
+
+/* Responsive window internal layouts for compact mobile widths (~380px) */
+@media (max-width: 540px) {
+  .finder-sidebar {
+    width: 7.5rem !important;
+  }
+
+  .settings-sidebar {
+    width: 7.75rem !important;
+  }
+
+  .notes-body,
+  .music-layout,
+  .calendar-body {
+    flex-direction: column;
+  }
+
+  .notes-sidebar,
+  .music-sidebar,
+  .calendar-sidebar {
+    width: 100% !important;
+    max-height: 7.5rem;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-y: auto;
+  }
+
+  .about-mac-window {
+    width: min(32.5rem, 94%) !important;
+  }
+
+  .about-mac-content {
+    flex-direction: column;
+    padding: 1.25rem !important;
+    gap: 1rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduce-motion-enabled *,
+.reduce-motion-enabled *::before,
+.reduce-motion-enabled *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.larger-text-enabled {
+  font-size: 17.5px;
+}
+
+.increase-contrast-enabled {
+  .app-window,
+  .context-menu,
+  .mac-widget-host,
+  .mac-nc-drawer,
+  .cc-panel,
+  .sg-card {
+    border-color: rgba(255, 255, 255, 0.42) !important;
+  }
+
+  &.light-theme {
+    .app-window,
+    .context-menu,
+    .mac-widget-host,
+    .mac-nc-drawer,
+    .cc-panel,
+    .sg-card {
+      border-color: rgba(0, 0, 0, 0.34) !important;
+    }
+  }
+}
+
+.reduce-transparency-enabled {
+  .app-window,
+  .dock,
+  .menuBar,
+  .mac-widget-host,
+  .mac-nc-drawer,
+  .cc-panel,
+  .context-menu {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Dynamic Appearance Tokens */
+:root {
+  --accent-color: #0a84ff;
+  --highlight-color: #0a84ff;
+  --folder-color: #0a84ff;
+  --window-radius: 18px;
+  --glass-blur: 22px;
+  --glass-opacity: 0.84;
+  --glass-specular: 0.34;
+  --ui-font-scale: 1;
+}
+
+.app-window {
+  border-radius: var(--window-radius, 18px) !important;
+}
+
+:root[data-icon-style="tinted"] .tahoe-glyph-shell--tinted img,
+:root[data-icon-style="tinted"] .tahoe-glyph-shell--tinted svg {
+  filter: grayscale(0.6) contrast(1.08) brightness(1.04);
+}
+
+:root[data-icon-style="glass"] .tahoe-glyph-shell--glass img,
+:root[data-icon-style="glass"] .tahoe-glyph-shell--glass svg {
+  filter: contrast(1.04) saturate(0.88);
+}
+
+:root[data-widget-style="monochrome"] .mac-widget-host {
+  filter: grayscale(0.92);
+}
+
+:root[data-widget-style="tinted"] .mac-widget-host {
+  background: color-mix(in srgb, var(--accent-color, #0a84ff) 24%, rgba(20, 22, 30, 0.56)) !important;
+}
+
+:root[data-menubar-style="solid"] .menuBar {
+  background: rgba(20, 22, 28, 0.96) !important;
+}
+
+:root.light-theme[data-menubar-style="solid"] .menuBar {
+  background: rgba(246, 246, 248, 0.96) !important;
+}
+
+:root[data-sidebar-icons="small"] .tab-icon {
+  width: 16px;
+  height: 16px;
+  img, svg { width: 15px; height: 15px; }
+}
+
+:root[data-sidebar-icons="large"] .tab-icon {
+  width: 24px;
+  height: 24px;
+  img, svg { width: 23px; height: 23px; }
+}
+
+::selection {
+  background: var(--highlight-color, #0a84ff);
+  color: #fff;
+}
+
+.desktop,
+.mac-desktop-icons,
+.mac-desktop-icon,
+.dock,
+.mac-widget-host {
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+

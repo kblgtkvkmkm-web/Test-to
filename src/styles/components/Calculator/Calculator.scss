@@ -1,0 +1,201 @@
+.calculator {
+  width: 100%;
+  height: 100%;
+  min-width: 240px;
+  background: rgba(34, 34, 38, 0.94);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  font-family: var(--system-font-family);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.calculator__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 14px 6px;
+  cursor: default;
+  user-select: none;
+
+  .traffic-light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.2);
+    outline: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.1s;
+      background-size: 8px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    &--close {
+      background-color: #ff5f57;
+      &::after {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='%235a0000' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E");
+      }
+      &:active { background-color: #bf4942; }
+    }
+
+    &--minimize {
+      background-color: #ffbd2e;
+      &::after {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6' stroke='%23633c00' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E");
+      }
+      &:active { background-color: #bf8e22; }
+    }
+
+    &--disabled {
+      background-color: rgba(128, 128, 134, 0.35);
+      cursor: default;
+      box-shadow: none;
+    }
+  }
+
+  &:hover .traffic-light:not(.traffic-light--disabled)::after {
+    opacity: 1;
+  }
+}
+
+/* === ЭКРАН И КНОПКИ === */
+.calculator__display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 4px 16px 10px;
+  min-height: 68px;
+}
+
+.calculator__history {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  min-height: 16px;
+  margin-bottom: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calculator__value {
+  font-size: 40px;
+  font-weight: 300;
+  color: #ffffff;
+  line-height: 1.05;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+
+  &--compact {
+    font-size: 28px;
+  }
+}
+
+.calculator__buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 0 12px 14px;
+}
+
+.calc__btn {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: filter 0.1s ease, background-color 0.1s ease, transform 0.08s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  font-family: inherit;
+}
+
+.calc__btn:active {
+  filter: brightness(1.35);
+  transform: scale(0.96);
+}
+
+.calc__btn:not(.calc__btn--function):not(.calc__btn--operator) {
+  background: #3a3a3f;
+  color: #ffffff;
+}
+
+.calc__btn--function {
+  background: #636369;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.calc__btn--operator {
+  background: #ff9f0a;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 500;
+}
+.calc__btn--operator.calc__btn--active {
+  background: #ffffff;
+  color: #ff9f0a;
+}
+
+.calc__btn--large {
+  grid-column: span 2;
+  aspect-ratio: auto;
+  border-radius: 999px;
+  justify-content: flex-start;
+  padding-left: 20px;
+}
+
+.light-theme .calculator {
+  background: rgba(246, 246, 249, 0.95);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.light-theme .calculator__history {
+  color: rgba(29, 29, 31, 0.52);
+}
+
+.light-theme .calculator__value {
+  color: #1d1d1f;
+}
+
+.light-theme .traffic-light--disabled {
+  background-color: rgba(0, 0, 0, 0.14);
+}
+
+.light-theme .calc__btn:not(.calc__btn--function):not(.calc__btn--operator) {
+  background: #ffffff;
+  color: #1d1d1f;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.light-theme .calc__btn:not(.calc__btn--function):not(.calc__btn--operator):active {
+  background: #e5e5ea;
+  filter: none;
+}
+
+.light-theme .calc__btn--function {
+  background: #d8d8de;
+  color: #1d1d1f;
+}

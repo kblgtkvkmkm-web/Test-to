@@ -1,0 +1,132 @@
+// ═══════════════════════════════════════════════════════════════════
+//  macweb.dev — Main Stylesheet
+// ═══════════════════════════════════════════════════════════════════
+
+// ─── 1. CORE (base styles) ─────────────────────────────────────────
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+@use "../base/theme" as *;
+
+// ─── 2. GLOBAL ─────────────────────────────────────────────────────
+@use "../base/globals";
+@use "../base/icons";
+
+// ─── 3. SYSTEM COMPONENTS ──────────────────────────────────────────
+@use "../features/AppWindow";           
+@use "./Dock";
+@use "./ControlCenter/ControlCenter";
+@use "./ControlCenter/Sliders";
+
+// ─── 4. SYSTEM APPS ────────────────────────────────────────────────
+@use "BootScreen";
+@use "Finder";
+@use "Settings/index" as settings-index;         
+@use "../components/AboutThisMac/ATM";
+
+// ─── 5. APPLICATIONS ───────────────────────────────────────────────
+@use "../components/NotesWindow/Notes";
+@use "../components/Musics/Music";
+@use "../components/Terminal/Terminal";
+@use "../components/Safari/index" as safari-index;                 
+@use "../components/Calendar/index" as calendar-index;              
+@use "../components/CalendarWidget/calendar_widget";
+@use "../components/Calculator/Calculator";
+
+// ═══════════════════════════════════════════════════════════════════
+//  BASE STYLES
+// ═══════════════════════════════════════════════════════════════════
+
+body {
+  margin: 0;
+  background: $color-bg-body;
+  font-family: var(--system-font-family);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  
+  @include dark-theme;
+}
+
+:root.light-theme,
+body.light-theme {
+  background: $light-color-bg-body;
+  @include light-theme;
+}
+
+main[role="main"] {
+  width: 100%;
+  height: 100%;
+  height: var(--stable-vh, 100vh);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  FULLSCREEN DESKTOP CANVAS
+// ═══════════════════════════════════════════════════════════════════
+
+.desktop-backdrop {
+  width: 100%;
+  height: 100%;
+  height: var(--stable-vh, 100vh);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.desktop {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.window {
+  contain: layout style;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  SCROLLBAR HIDING (except Settings)
+// ═══════════════════════════════════════════════════════════════════
+
+*:not(.settings-content):not(.settings-sidebar):not(.tabs-list) {
+  scrollbar-width: none;
+}
+
+*:not(.settings-content):not(.settings-sidebar):not(.tabs-list)::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+*:not(.settings-content):not(.settings-sidebar):not(.tabs-list) {
+  -webkit-overflow-scrolling: touch;
+}
+
+.resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  cursor: nwse-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+
+  @media (pointer: coarse) {
+    width: 2rem;
+    height: 2rem;
+  }
+}

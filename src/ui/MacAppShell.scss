@@ -1,0 +1,140 @@
+.mac-app-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--window-bg, rgba(28, 28, 34, 0.94));
+  color: var(--text-primary, #f5f5f7);
+  overflow: hidden;
+
+  &__titlebar {
+    height: 2.65rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 0.85rem;
+    background: var(--window-header, rgba(36, 36, 42, 0.84));
+    border-bottom: 1px solid var(--divider, rgba(255, 255, 255, 0.08));
+    user-select: none;
+    touch-action: none;
+    position: relative;
+  }
+
+  &__lights {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
+
+    &:hover {
+      .mac-app-shell__light--close::before,
+      .mac-app-shell__light--minimize::before,
+      .mac-app-shell__light--zoom::before {
+        opacity: 1;
+      }
+    }
+  }
+
+  &__light {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.18);
+    transition: background-color 0.14s ease, transform 0.1s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 8px;
+      height: 8px;
+      opacity: 0;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 8px 8px;
+      transition: opacity 0.12s ease;
+    }
+
+    @media (pointer: coarse) {
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -0.45rem;
+      }
+    }
+
+    &--close {
+      background: #ff5f57;
+      &::before {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath stroke='rgba(75,0,0,0.75)' stroke-width='1.35' stroke-linecap='round' d='M1.6 1.6l4.8 4.8M6.4 1.6L1.6 6.4'/%3E%3C/svg%3E");
+      }
+    }
+    &--minimize {
+      background: #febc2e;
+      &::before {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath stroke='rgba(90,52,0,0.78)' stroke-width='1.4' stroke-linecap='round' d='M1.4 4h5.2'/%3E%3C/svg%3E");
+      }
+    }
+    &--zoom {
+      background: #28c840;
+      &::before {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='rgba(0,68,14,0.78)' d='M1.5 1.5h2.7L1.5 4.2zm5 5H3.8l2.7-2.7z'/%3E%3C/svg%3E");
+      }
+    }
+  }
+
+  &__title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary, #f5f5f7);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__toolbar {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  &__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.9rem;
+    box-sizing: border-box;
+
+    &.is-flush {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}
+
+.app-window--inactive .mac-app-shell__title {
+  opacity: 0.55;
+}
+
+.light-theme .mac-app-shell {
+  background: rgba(250, 250, 252, 0.95);
+  color: #1d1d1f;
+
+  &__titlebar {
+    background: rgba(246, 246, 250, 0.88);
+    border-bottom-color: rgba(0, 0, 0, 0.08);
+  }
+
+  &__title {
+    color: #1d1d1f;
+  }
+}

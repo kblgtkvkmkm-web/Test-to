@@ -1,0 +1,101 @@
+/*=== Основной экран загрузки ===*/
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  opacity: 1;
+  transition: opacity 0.36s ease-out;
+
+  &--fade-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.boot-bg {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
+.boot-container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/*=== Логотип ===*/
+.boot-logo {
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+  
+  &--show {
+    opacity: 1;
+  }
+}
+
+.apple-logo {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  background: transparent;
+  mix-blend-mode: screen;
+
+  filter:
+    drop-shadow(0 0 12px rgba(255,255,255,0.25))
+    brightness(1.05);
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+
+/*=== Прогресс-бар ===*/
+.boot-progress {
+  width: 280px;
+  max-width: 70vw;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0;
+  animation: boot-progress-appear 0.4s ease-out forwards;
+}
+
+@keyframes boot-progress-appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.boot-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+  transition: width 0.1s linear;
+}
+
+/*=== Финальное исчезновение ===*/
+@keyframes boot-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

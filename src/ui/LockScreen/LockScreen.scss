@@ -1,0 +1,377 @@
+.mac-lockscreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: var(--stable-vh, 100vh);
+  z-index: 99990;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem 1.75rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  user-select: none;
+  transition:
+    opacity 0.28s ease,
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.28s ease;
+  animation: mac-lock-fade-in 0.35s ease;
+
+  @keyframes mac-lock-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  &--unlocking {
+    opacity: 0;
+    transform: scale(1.045);
+    filter: blur(14px);
+    pointer-events: none;
+  }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.08) 45%, rgba(0, 0, 0, 0.42) 100%);
+    pointer-events: none;
+  }
+
+  &__status {
+    position: relative;
+    z-index: 2;
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  }
+
+  &__status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.1rem 0.38rem;
+    border-radius: 0.28rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+
+    &--focus {
+      background: rgba(138, 92, 246, 0.32);
+      border-color: rgba(196, 181, 253, 0.45);
+    }
+  }
+
+  &__clock-block {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: clamp(0.5rem, 3vh, 2rem);
+    margin-bottom: auto;
+  }
+
+  &__date {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.2rem;
+  }
+
+  &__time {
+    font-size: clamp(4.2rem, 14vw, 6.9rem);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.62) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.3));
+  }
+
+  &__login-block {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: clamp(1.25rem, 5vh, 3rem);
+    width: 100%;
+    max-width: 17.5rem;
+  }
+
+  &__avatar-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.16s ease;
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  &__avatar {
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__username {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+
+  &__form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 14.5rem;
+    height: 2.35rem;
+    padding: 0 0.25rem 0 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+
+    &.is-shaking {
+      animation: macLockShake 0.36s ease;
+      border-color: rgba(255, 69, 58, 0.75);
+    }
+  }
+
+  @keyframes macLockShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+
+  &__error {
+    color: #ffd1ce;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  }
+
+  &__reset-link {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.72rem;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0.15rem 0.5rem;
+  }
+
+  &__modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.52);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  &__modal {
+    width: min(21rem, 100%);
+    padding: 1.15rem;
+    border-radius: 0.95rem;
+    background: rgba(30, 32, 40, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    color: #fff;
+    text-align: center;
+
+    h3 {
+      margin: 0 0 0.45rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      font-size: 0.8rem;
+      line-height: 1.42;
+      opacity: 0.8;
+    }
+  }
+
+  &__modal-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+
+    button {
+      flex: 1;
+      padding: 0.48rem 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+
+      &.is-danger {
+        background: #ff3b30;
+        border-color: #ff3b30;
+      }
+    }
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 1rem; // >= 16px prevents iOS/Android focus zoom
+    font-weight: 500;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.85rem;
+    }
+  }
+
+  &__unlock-btn {
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.26);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, transform 0.12s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.38);
+    }
+
+    &:active {
+      transform: scale(0.92);
+    }
+  }
+
+  &__hint {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+  }
+
+  &__power-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  &__power-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  &__power-circle {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    transition: background 0.15s ease;
+
+    .mac-lockscreen__power-btn:hover & {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+}
+
+.mac-lock-sleep {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: var(--stable-vh, 100vh);
+  z-index: 99995;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &__hint {
+    color: rgba(255, 255, 255, 0.36);
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+  }
+}

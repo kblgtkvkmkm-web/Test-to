@@ -1,0 +1,1 @@
+export { INITIAL_POSITIONS } from "./apps";
